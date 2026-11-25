@@ -1,0 +1,159 @@
+/* ===== ESTILOS GENERALES ===== */
+
+{ margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth;}
+
+body { font-family: Arial, Helvetica, sans-serif; background-color: #f7f3e8; color: #333; line-height: 1.6; }
+
+/* ===== ENCABEZADO OTOMÍ ===== */ body > label { display: block; background-color: #386641; color: white; text-align: center; padding: 20px; font-size: 32px; font-weight: bold; letter-spacing: 5px; }
+
+/* ===== MENÚ PRINCIPAL ===== */ .container-menu { background-color: #6a994e; padding: 12px; position: sticky; top: 0; z-index: 1000; }
+
+.container-menu ul { list-style: none; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+.container-menu li a { display: block; text-decoration: none; color: white; font-weight: bold; padding: 10px 15px; border-radius: 8px; transition: 0.3s; }
+
+.container-menu li a:hover { background-color: #f2cc8f; color: #333; transform: translateY(-2px); }
+
+/* ===== CONTENIDO PRINCIPAL ===== */ main { max-width: 1100px; margin: 30px auto; padding: 20px; }
+
+/* ===== MENÚ INTERNO ===== */ main > nav { background-color: white; padding: 15px; margin-bottom: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); }
+
+main > nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; }
+
+main > nav a { text-decoration: none; color: #386641; font-weight: bold; padding: 8px 12px; display: block; }
+
+main > nav a:hover { color: #bc4749; }
+
+/* ===== SECCIONES ===== */ section { background-color: white; margin-bottom: 30px; padding: 30px; border-radius: 15px; border-left: 6px solid #6a994e; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); scroll-margin-top: 100px; }
+
+section h2 { color: #386641; font-size: 28px; margin-bottom: 15px; border-bottom: 2px solid #f2cc8f; padding-bottom: 10px; }
+
+section h3 { color: #bc4749; font-size: 21px; margin: 20px 0 12px; }
+
+section p { font-size: 17px; margin-bottom: 15px; }
+
+/* ===== IMÁGENES ===== */ .imagen { text-align: center; margin: 15px 0 25px; }
+
+.imagen img { width: 100%; max-width: 600px; height: auto; max-height: 400px; object-fit: cover; border-radius: 12px; border: 4px solid #f2cc8f; box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15); transition: transform 0.3s; }
+
+.imagen img:hover { transform: scale(1.03); }
+
+/* ===== LOGO DE BIENVENIDA ===== */ #bienvenido .imagen img { max-width: 300px; object-fit: contain; border: none; box-shadow: none; }
+
+/* ===== PIE Y DETALLES ===== */ { background-color: #f2cc8f; color: #333; }
+
+/* ===== DISEÑO PARA CELULARES ===== */ @media (max-width: 768px) { body > label { font-size: 26px; padding: 15px; }
+
+.container-menu {
+    position: relative;
+}
+
+.container-menu ul {
+    flex-direction: column;
+    gap: 3px;
+}
+
+.container-menu li {
+    width: 100%;
+    text-align: center;
+}
+
+.container-menu li a {
+    padding: 10px;
+}
+
+main {
+    margin: 15px auto;
+    padding: 12px;
+}
+
+main > nav ul {
+    flex-direction: column;
+    gap: 5px;
+}
+
+main > nav a {
+    text-align: center;
+}
+
+section {
+    padding: 20px 15px;
+}
+
+section h2 {
+    font-size: 24px;
+}
+
+section h3 {
+    font-size: 19px;
+}
+
+.imagen img {
+    max-width: 100%;
+}
+
+.container-menu {
+    position: relative;
+}
+
+.container-menu ul {
+    flex-direction: column;
+    gap: 3px;
+}
+
+.container-menu li {
+    width: 100%;
+    text-align: center;
+}
+
+.container-menu li a {
+    padding: 10px;
+}
+
+main {
+    margin: 15px auto;
+    padding: 12px;
+}
+
+main > nav ul {
+    flex-direction: column;
+    gap: 5px;
+}
+
+main > nav a {
+    text-align: center;
+}
+
+section {
+    padding: 20px 15px;
+}
+
+section h2 {
+    font-size: 24px;
+}
+
+section h3 {
+    font-size: 19px;
+}
+/* ===== ACOMODAR IMÁGENES ===== */
+
+.imagen { display: flex; justify-content: center; align-items: center; width: 100%; margin: 20px auto; padding: 10px; }
+
+/* Tamaño y posición de las imágenes */ .imagen img { display: block; width: 100%; max-width: 350px; height: 250px; object-fit: contain; margin: 0 auto; border-radius: 15px; background-color: white; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); }
+
+/* Centrar los audios */ audio { display: block; width: 100%; max-width: 350px; margin: 15px auto; }
+
+/* Centrar los textos */ section h2, section h3, section p { text-align: center; }
+
+/* Adaptación para celulares */ @media (max-width: 600px) { .imagen { padding: 5px; }
+
+
+.imagen img {
+    max-width: 280px;
+    height: 220px;
+}
+
+audio {
+    max-width: 100%;
+}
+}
