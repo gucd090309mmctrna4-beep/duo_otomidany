@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consonantes en Otomí - Hñähñu</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #d9f0ff;
+    padding: 20px;
+    color: #174456;
+}
+
+.pagina {
+    max-width: 1000px;
+    margin: auto;
+    background: #e8f7ff;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 38px;
+    color: #0a4a5e;
+    margin: 0;
+}
+
+.sub {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.instruccion {
+    text-align: center;
+    color: #537888;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+}
+
+.card {
+    border-radius: 18px;
+    padding: 16px 10px;
+    text-align: center;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: .25s;
+    min-width: 0;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0,0,0,.12);
+    border-color: white;
+}
+
+.letra {
+    font-size: 34px;
+    font-weight: 900;
+}
+
+.tipo {
+    font-size: 12px;
+    font-weight: bold;
+    margin: 6px 0;
+}
+
+.icono {
+    font-size: 35px;
+    margin: 7px 0;
+}
+
+.ejemplo {
+    font-weight: bold;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.c1 {background:#ffeadb;color:#ff7a5c}
+.c2 {background:#e2f5e0;color:#5cb85c}
+.c3 {background:#fff2c8;color:#e6a800}
+.c4 {background:#e9dfff;color:#7a5cd6}
+.c5 {background:#ffd6e3;color:#e85d8a}
+.c6 {background:#dff5e6;color:#0a8a7a}
+.c7 {background:#d6ecff;color:#398bc7}
+.c8 {background:#ffead0;color:#f28c28}
+.c9 {background:#e6f7d4;color:#7ab648}
+.c10 {background:#e9dfff;color:#8a6fd6}
+
+.nota {
+    background: #ffc93c;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 22px;
+    font-weight: bold;
+    line-height: 1.8;
+}
+
+/* PANTALLA DE DETALLE */
+
+.detalle {
+    display: none;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    margin-top: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    animation: aparecer .3s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detalle-letra {
+    font-size: 100px;
+    font-weight: 900;
+    color: #0a7185;
+    margin: 10px;
+}
+
+.detalle-icono {
+    font-size: 75px;
+    margin: 10px;
+}
+
+.detalle-tipo {
+    font-size: 18px;
+    color: #62808c;
+    font-weight: bold;
+}
+
+.detalle-ejemplo {
+    font-size: 25px;
+    color: #0a7185;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.detalle-significado {
+    font-size: 18px;
+    color: #536b75;
+    margin-bottom: 25px;
+}
+
+.contador {
+    font-size: 13px;
+    color: #78909c;
+    margin: 15px;
+}
+
+.botones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    transform: scale(1.04);
+}
+
+.anterior {
+    background: #dcebf0;
+    color: #174456;
+}
+
+.siguiente {
+    background: #087c75;
+    color: white;
+}
+
+.regresar {
+    background: #ffc93c;
+    color: #513c00;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media(max-width:650px) {
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .pagina {
+        padding: 15px;
+    }
+
+    .detalle-letra {
+        font-size: 75px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="pagina">
+
+    <h1>CONSONANTES EN OTOMÍ</h1>
+
+    <p class="sub">
+        Hñähñu — Aprende las consonantes del idioma otomí
+    </p>
+
+    <p class="instruccion">
+        👆 Haz clic en cualquier consonante para conocerla.
+    </p>
+
+    <!-- LISTA DE CONSONANTES -->
+
+    <div class="grid" id="grid"></div>
+
+    <!-- INFORMACIÓN DE LA CONSONANTE -->
+
+    <div class="detalle" id="detalle">
+
+        <h2>Conoce esta consonante</h2>
+
+        <div class="detalle-icono" id="detalleIcono"></div>
+
+        <div class="detalle-letra" id="detalleLetra"></div>
+
+        <div class="detalle-tipo" id="detalleTipo"></div>
+
+        <div class="detalle-ejemplo" id="detalleEjemplo"></div>
+
+        <div class="detalle-significado" id="detalleSignificado"></div>
+
+        <div class="contador" id="contador"></div>
+
+        <div class="botones">
+
+            <button class="anterior" id="btnAnterior">
+                ← Anterior
+            </button>
+
+            <button class="regresar" id="btnRegresar">
+                Volver al menú
+            </button>
+
+            <button class="siguiente" id="btnSiguiente">
+                Siguiente →
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="nota">
+        NOTA: El inventario de consonantes puede variar según la variante
+        regional y la ortografía utilizada. Verifica los ejemplos y sus
+        significados con hablantes de la variante que estás enseñando.
+    </div>
+
+</div>
+
+<script>
+
+// ========================================
+// DATOS DE LAS CONSONANTES
+// ========================================
+
+const consonantes = [
+
+    {letra:"B - b",tipo:"Consonante",icono:"🐄",ejemplo:"bätsi",significado:"Ejemplo proporcionado: vaca.",color:"c1"},
+
+    {letra:"CH - ch",tipo:"Consonante",icono:"👶",ejemplo:"chäni",significado:"Ejemplo proporcionado: niño.",color:"c2"},
+
+    {letra:"D - d",tipo:"Consonante",icono:"🦷",ejemplo:"däni",significado:"Ejemplo proporcionado: diente.",color:"c3"},
+
+    {letra:"F - f",tipo:"Consonante",icono:"🌸",ejemplo:"fäni",significado:"Ejemplo proporcionado: flor.",color:"c4"},
+
+    {letra:"G - g",tipo:"Consonante",icono:"🐱",ejemplo:"gätsi",significado:"Ejemplo proporcionado: gato.",color:"c5"},
+
+    {letra:"H - h",tipo:"Consonante",icono:"🏠",ejemplo:"hñä",significado:"Ejemplo proporcionado: casa.",color:"c6"},
+
+    {letra:"J - j",tipo:"Consonante",icono:"☀️",ejemplo:"jä'i",significado:"Ejemplo proporcionado: sol.",color:"c7"},
+
+    {letra:"K - k",tipo:"Consonante",icono:"🐔",ejemplo:"k'ani",significado:"Ejemplo proporcionado: gallina.",color:"c8"},
+
+    {letra:"K' - k'",tipo:"Consonante con saltillo",icono:"🥚",ejemplo:"k'ä",significado:"Ejemplo proporcionado: huevo.",color:"c9"},
+
+    {letra:"KH - kh",tipo:"Consonante aspirada",icono:"🌬️",ejemplo:"kha",significado:"Ejemplo proporcionado: grande.",color:"c10"},
+
+    {letra:"L - l",tipo:"Consonante",icono:"🌙",ejemplo:"luna",significado:"Ejemplo proporcionado: luna.",color:"c1"},
+
+    {letra:"M - m",tipo:"Consonante",icono:"🤲",ejemplo:"mä",significado:"Ejemplo proporcionado: mano.",color:"c2"},
+
+    {letra:"N - n",tipo:"Consonante",icono:"👃",ejemplo:"nä",significado:"Ejemplo proporcionado: nariz.",color:"c3"},
+
+    {letra:"Ñ - ñ",tipo:"Consonante",icono:"🗣️",ejemplo:"hñä",significado:"Ejemplo proporcionado: lengua.",color:"c4"},
+
+    {letra:"P - p",tipo:"Consonante",icono:"🍞",ejemplo:"pä",significado:"Ejemplo proporcionado: pan.",color:"c5"},
+
+    {letra:"P' - p'",tipo:"Consonante con saltillo",icono:"🐟",ejemplo:"p'ä",significado:"Ejemplo proporcionado: pescado.",color:"c6"},
+
+    {letra:"PH - ph",tipo:"Consonante aspirada",icono:"💨",ejemplo:"phä",significado:"Ejemplo proporcionado: aire.",color:"c7"},
+
+    {letra:"R - r",tipo:"Consonante",icono:"🏞️",ejemplo:"rä",significado:"Ejemplo proporcionado: río.",color:"c8"},
+
+    {letra:"S - s",tipo:"Consonante",icono:"🌵",ejemplo:"sä",significado:"Ejemplo proporcionado: maguey.",color:"c9"},
+
+    {letra:"T - t",tipo:"Consonante",icono:"🪨",ejemplo:"tä",significado:"Ejemplo proporcionado: piedra.",color:"c10"},
+
+    {letra:"T' - t'",tipo:"Consonante con saltillo",icono:"🦶",ejemplo:"t'ä",significado:"Ejemplo proporcionado: pie.",color:"c1"},
+
+    {letra:"TH - th",tipo:"Consonante aspirada",icono:"🌿",ejemplo:"thä",significado:"Ejemplo proporcionado: hoja.",color:"c2"},
+
+    {letra:"TS - ts",tipo:"Consonante",icono:"🐝",ejemplo:"ts'ä",significado:"Ejemplo proporcionado: abeja.",color:"c3"},
+
+    {letra:"TS' - ts'",tipo:"Consonante con saltillo",icono:"🐜",ejemplo:"ts'ü",significado:"Ejemplo proporcionado: hormiga.",color:"c4"},
+
+    {letra:"X - x",tipo:"Consonante",icono:"🌽",ejemplo:"xä",significado:"Ejemplo proporcionado: maíz.",color:"c5"},
+
+    {letra:"Y - y",tipo:"Consonante",icono:"💧",ejemplo:"yä",significado:"Ejemplo proporcionado: agua.",color:"c6"},
+
+    {letra:"Z - z",tipo:"Consonante",icono:"🐝",ejemplo:"zä",significado:"Ejemplo proporcionado: miel.",color:"c7"},
+
+    {letra:"' - saltillo",tipo:"Corte de voz",icono:"✋",ejemplo:"jä'i",significado:"Ejemplo proporcionado: sol.",color:"c8"},
+
+    {letra:"W - w",tipo:"Consonante",icono:"🐺",ejemplo:"wä",significado:"Ejemplo proporcionado: lobo.",color:"c9"},
+
+    {letra:"NG - ng",tipo:"Consonante nasal",icono:"👂",ejemplo:"ngä",significado:"Ejemplo proporcionado: oreja.",color:"c10"}
+
+];
+
+// ========================================
+// ELEMENTOS HTML
+// ========================================
+
+const grid = document.getElementById("grid");
+const detalle = document.getElementById("detalle");
+
+let indiceActual = 0;
+
+// ========================================
+// MOSTRAR TARJETAS
+// ========================================
+
+function mostrarTarjetas() {
+
+    grid.innerHTML = "";
+
+    consonantes.forEach((c, index) => {
+
+        const tarjeta = document.createElement("div");
+
+        tarjeta.className = `card ${c.color}`;
+
+        tarjeta.innerHTML = `
+            <div class="letra">${c.letra}</div>
+            <div class="tipo">${c.tipo}</div>
+            <div class="icono">${c.icono}</div>
+            <div class="ejemplo">${c.ejemplo}</div>
+        `;
+
+        tarjeta.addEventListener("click", () => {
+            mostrarDetalle(index);
+        });
+
+        grid.appendChild(tarjeta);
+
+    });
+
+}
+
+// ========================================
+// MOSTRAR DETALLE
+// ========================================
+
+function mostrarDetalle(index) {
+
+    indiceActual = index;
+
+    const c = consonantes[indiceActual];
+
+    document.getElementById("detalleLetra").textContent = c.letra;
+
+    document.getElementById("detalleTipo").textContent = c.tipo;
+
+    document.getElementById("detalleIcono").textContent = c.icono;
+
+    document.getElementById("detalleEjemplo").textContent =
+        "Ejemplo: " + c.ejemplo;
+
+    document.getElementById("detalleSignificado").textContent =
+        c.significado;
+
+    document.getElementById("contador").textContent =
+        `Consonante ${indiceActual + 1} de ${consonantes.length}`;
+
+    document.getElementById("btnAnterior").disabled =
+        indiceActual === 0;
+
+    document.getElementById("btnSiguiente").disabled =
+        indiceActual === consonantes.length - 1;
+
+    grid.style.display = "none";
+
+    detalle.style.display = "block";
+
+    detalle.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+// ========================================
+// BOTÓN ANTERIOR
+// ========================================
+
+document.getElementById("btnAnterior").addEventListener("click", () => {
+
+    if (indiceActual > 0) {
+        mostrarDetalle(indiceActual - 1);
+    }
+
+});
+
+// ========================================
+// BOTÓN SIGUIENTE
+// ========================================
+
+document.getElementById("btnSiguiente").addEventListener("click", () => {
+
+    if (indiceActual < consonantes.length - 1) {
+        mostrarDetalle(indiceActual + 1);
+    }
+
+});
+
+// ========================================
+// VOLVER AL MENÚ
+// ========================================
+
+document.getElementById("btnRegresar").addEventListener("click", () => {
+
+    detalle.style.display = "none";
+    grid.style.display = "grid";
+
+    grid.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+});
+
+// ========================================
+// INICIAR
+// ========================================
+
+mostrarTarjetas();
+
+</script>
+<a href="index.html" style="
+    display: inline-block;
+    background: linear-gradient(135deg, #EC4899, #BE185D);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 4px 10px #999;
+">
+    🏠 Volver al inicio
+</a>
+</body>
+</html>

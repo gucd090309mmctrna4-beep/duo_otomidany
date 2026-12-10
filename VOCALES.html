@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocales en Otomí - Hñähñu</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #d9f0ff;
+    padding: 20px;
+    color: #174456;
+}
+
+.pagina {
+    max-width: 1000px;
+    margin: auto;
+    background: #e8f7ff;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 40px;
+    color: #0a4a5e;
+    margin: 0;
+}
+
+.sub {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.instruccion {
+    text-align: center;
+    color: #537888;
+    margin-bottom: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+}
+
+.card {
+    border-radius: 18px;
+    padding: 18px 10px;
+    text-align: center;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0,0,0,.12);
+    border-color: white;
+}
+
+.letra {
+    font-size: 42px;
+    font-weight: 900;
+}
+
+.tipo {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 7px 0;
+}
+
+.icono {
+    font-size: 38px;
+    margin: 7px;
+}
+
+.ejemplo {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.c1 {background:#ffeadb;color:#ff7a5c}
+.c2 {background:#e2f5e0;color:#5cb85c}
+.c3 {background:#fff2c8;color:#e6a800}
+.c4 {background:#e9dfff;color:#7a5cd6}
+.c5 {background:#ffd6e3;color:#e85d8a}
+.c6 {background:#dff5e6;color:#0a8a7a}
+.c7 {background:#d6ecff;color:#398bc7}
+.c8 {background:#ffead0;color:#f28c28}
+.c9 {background:#e6f7d4;color:#7ab648}
+.c10 {background:#e9dfff;color:#8a6fd6}
+
+/* PANTALLA DE CADA VOCAL */
+
+.detalle {
+    display: none;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    margin-top: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    animation: aparecer .3s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detalle h2 {
+    color: #0a4a5e;
+}
+
+.detalle-letra {
+    font-size: 110px;
+    font-weight: 900;
+    color: #087c85;
+    margin: 15px;
+}
+
+.detalle-icono {
+    font-size: 75px;
+    margin: 10px;
+}
+
+.detalle-tipo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #62808c;
+    margin: 10px;
+}
+
+.detalle-ejemplo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #087c85;
+    margin: 20px;
+}
+
+.detalle-significado {
+    font-size: 18px;
+    color: #536b75;
+    margin-bottom: 25px;
+}
+
+.descripcion {
+    background: #e8f7ff;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+.contador {
+    font-size: 14px;
+    color: #78909c;
+    margin: 15px;
+}
+
+/* BOTONES */
+
+.botones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    transform: scale(1.04);
+}
+
+.anterior {
+    background: #dcebf0;
+    color: #174456;
+}
+
+.siguiente {
+    background: #087c75;
+    color: white;
+}
+
+.regresar {
+    background: #ffc93c;
+    color: #513c00;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.nota {
+    background: #ffc93c;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 22px;
+    font-weight: bold;
+    line-height: 1.8;
+}
+
+@media(max-width:650px) {
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .pagina {
+        padding: 15px;
+    }
+
+    .detalle-letra {
+        font-size: 85px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="pagina">
+
+    <h1>VOCALES EN OTOMÍ</h1>
+
+    <p class="sub">
+        Hñähñu — Las vocales del idioma otomí
+    </p>
+
+    <p class="instruccion">
+        👆 Haz clic en cualquier vocal para conocerla.
+    </p>
+
+    <!-- MENÚ DE VOCALES -->
+
+    <div class="grid" id="grid"></div>
+
+    <!-- INFORMACIÓN INDIVIDUAL -->
+
+    <div class="detalle" id="detalle">
+
+        <h2>Conoce esta vocal</h2>
+
+        <div class="detalle-icono" id="detalleIcono"></div>
+
+        <div class="detalle-letra" id="detalleLetra"></div>
+
+        <div class="detalle-tipo" id="detalleTipo"></div>
+
+        <div class="descripcion" id="descripcion"></div>
+
+        <div class="detalle-ejemplo" id="detalleEjemplo"></div>
+
+        <div class="detalle-significado" id="detalleSignificado"></div>
+
+        <div class="contador" id="contador"></div>
+
+        <div class="botones">
+
+            <button class="anterior" id="btnAnterior">
+                ← Anterior
+            </button>
+
+            <button class="regresar" id="btnRegresar">
+                Volver al menú
+            </button>
+
+            <button class="siguiente" id="btnSiguiente">
+                Siguiente →
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- NOTA -->
+
+    <div class="nota">
+        NOTA: El otomí tiene vocales orales y nasales.<br>
+        - Las vocales A, E, I, O, U son orales.<br>
+        - Las vocales Ä, Ë, Ï, Ö, Ü se presentan como nasales en la ortografía utilizada aquí.
+    </div>
+
+</div>
+
+<script>
+
+// ====================================
+// DATOS DE LAS 10 VOCALES
+// ====================================
+
+const vocales = [
+
+    {
+        letra:"A - a",
+        simbolo:"A",
+        tipo:"Vocal oral",
+        icono:"💧",
+        ejemplo:"ats'i",
+        significado:"Agua (según el ejemplo proporcionado).",
+        descripcion:"La vocal A es una vocal oral. Se pronuncia con el aire saliendo principalmente por la boca.",
+        color:"c1"
+    },
+
+    {
+        letra:"E - e",
+        simbolo:"E",
+        tipo:"Vocal oral",
+        icono:"🫘",
+        ejemplo:"ehni",
+        significado:"Frijol (según el ejemplo proporcionado).",
+        descripcion:"La vocal E es oral. Su sonido es claro y se articula con la lengua hacia la parte delantera de la boca.",
+        color:"c2"
+    },
+
+    {
+        letra:"I - i",
+        simbolo:"I",
+        tipo:"Vocal oral",
+        icono:"🏠",
+        ejemplo:"idä",
+        significado:"Su casa (según el ejemplo proporcionado).",
+        descripcion:"La vocal I es oral y se pronuncia con la lengua elevada hacia la parte delantera de la boca.",
+        color:"c3"
+    },
+
+    {
+        letra:"O - o",
+        simbolo:"O",
+        tipo:"Vocal oral",
+        icono:"🌳",
+        ejemplo:"öni",
+        significado:"Camino (según el ejemplo proporcionado).",
+        descripcion:"La vocal O es oral. En su pronunciación se redondean ligeramente los labios.",
+        color:"c4"
+    },
+
+    {
+        letra:"U - u",
+        simbolo:"U",
+        tipo:"Vocal oral",
+        icono:"🦉",
+        ejemplo:"uhu",
+        significado:"Búho (según el ejemplo proporcionado).",
+        descripcion:"La vocal U es oral. Se pronuncia con la lengua elevada hacia atrás y los labios redondeados.",
+        color:"c5"
+    },
+
+    {
+        letra:"Ä - ä",
+        simbolo:"Ä",
+        tipo:"Vocal nasal",
+        icono:"🌽",
+        ejemplo:"äño",
+        significado:"Maíz (según el ejemplo proporcionado).",
+        descripcion:"La vocal Ä representa una vocal nasal. Al pronunciarla, el aire también pasa por la nariz.",
+        color:"c6"
+    },
+
+    {
+        letra:"Ë - ë",
+        simbolo:"Ë",
+        tipo:"Vocal nasal",
+        icono:"🍞",
+        ejemplo:"ëbë",
+        significado:"Pan (según el ejemplo proporcionado).",
+        descripcion:"La vocal Ë representa un sonido nasal. Es importante distinguirla de la vocal oral E.",
+        color:"c7"
+    },
+
+    {
+        letra:"Ï - ï",
+        simbolo:"Ï",
+        tipo:"Vocal nasal",
+        icono:"🐶",
+        ejemplo:"ïhni",
+        significado:"Perro (según el ejemplo proporcionado).",
+        descripcion:"La vocal Ï representa una vocal nasal. Se diferencia de la I oral por la nasalización.",
+        color:"c8"
+    },
+
+    {
+        letra:"Ö - ö",
+        simbolo:"Ö",
+        tipo:"Vocal nasal",
+        icono:"🔥",
+        ejemplo:"öni",
+        significado:"Fuego (según el ejemplo proporcionado).",
+        descripcion:"La vocal Ö representa un sonido nasal posterior. Su pronunciación debe distinguirse de la O oral.",
+        color:"c9"
+    },
+
+    {
+        letra:"Ü - ü",
+        simbolo:"Ü",
+        tipo:"Vocal nasal",
+        icono:"🐰",
+        ejemplo:"üzi",
+        significado:"Conejo (según el ejemplo proporcionado).",
+        descripcion:"La vocal Ü representa una vocal nasal posterior. Es importante practicarla para reconocer su diferencia con U.",
+        color:"c10"
+    }
+
+];
+
+// ====================================
+// ELEMENTOS HTML
+// ====================================
+
+const grid = document.getElementById("grid");
+const detalle = document.getElementById("detalle");
+
+let indiceActual = 0;
+
+// ====================================
+// CREAR LAS TARJETAS
+// ====================================
+
+function mostrarTarjetas() {
+
+    grid.innerHTML = "";
+
+    vocales.forEach((vocal, index) => {
+
+        const tarjeta = document.createElement("div");
+
+        tarjeta.className = `card ${vocal.color}`;
+
+        tarjeta.innerHTML = `
+            <div class="letra">${vocal.letra}</div>
+            <div class="tipo">${vocal.tipo}</div>
+            <div class="icono">${vocal.icono}</div>
+            <div class="ejemplo">${vocal.ejemplo}</div>
+        `;
+
+        tarjeta.addEventListener("click", () => {
+            mostrarDetalle(index);
+        });
+
+        grid.appendChild(tarjeta);
+
+    });
+
+}
+
+// ====================================
+// MOSTRAR INFORMACIÓN DE LA VOCAL
+// ====================================
+
+function mostrarDetalle(index) {
+
+    indiceActual = index;
+
+    const vocal = vocales[indiceActual];
+
+    document.getElementById("detalleLetra").textContent =
+        vocal.letra;
+
+    document.getElementById("detalleTipo").textContent =
+        vocal.tipo;
+
+    document.getElementById("detalleIcono").textContent =
+        vocal.icono;
+
+    document.getElementById("descripcion").textContent =
+        vocal.descripcion;
+
+    document.getElementById("detalleEjemplo").textContent =
+        "Ejemplo: " + vocal.ejemplo;
+
+    document.getElementById("detalleSignificado").textContent =
+        vocal.significado;
+
+    document.getElementById("contador").textContent =
+        `Vocal ${indiceActual + 1} de ${vocales.length}`;
+
+    document.getElementById("btnAnterior").disabled =
+        indiceActual === 0;
+
+    document.getElementById("btnSiguiente").disabled =
+        indiceActual === vocales.length - 1;
+
+    grid.style.display = "none";
+
+    detalle.style.display = "block";
+
+    detalle.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+// ====================================
+// BOTÓN ANTERIOR
+// ====================================
+
+document.getElementById("btnAnterior").addEventListener("click", () => {
+
+    if (indiceActual > 0) {
+        mostrarDetalle(indiceActual - 1);
+    }
+
+});
+
+// ====================================
+// BOTÓN SIGUIENTE
+// ====================================
+
+document.getElementById("btnSiguiente").addEventListener("click", () => {
+
+    if (indiceActual < vocales.length - 1) {
+        mostrarDetalle(indiceActual + 1);
+    }
+
+});
+
+// ====================================
+// VOLVER AL MENÚ
+// ====================================
+
+document.getElementById("btnRegresar").addEventListener("click", () => {
+
+    detalle.style.display = "none";
+
+    grid.style.display = "grid";
+
+    grid.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+});
+
+// ====================================
+// INICIAR CURSO
+// ====================================
+
+mostrarTarjetas();
+
+</script>
+<a href="index.html" style="
+    display: inline-block;
+    background: linear-gradient(135deg, #EC4899, #BE185D);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 4px 10px #999;
+">
+    🏠 Volver al inicio
+</a>
+</body>
+</html>
